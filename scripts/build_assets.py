@@ -730,23 +730,26 @@ def ic_code(c):
 
 
 def extras():
-    write("k4-audio.svg", k4_scene())
-    section("section-building.svg", "01", "Now building", "WHAT I'M SHIPPING NEXT", TEAL2)
-    section("section-shipped.svg", "02", "Already shipped", "LIVE, USED, MAINTAINED")
-    section("section-more.svg", "03", "More things I made", "TOOLS · BOTS · AI")
-    section("section-activity.svg", "04", "Activity", "UPDATES EVERY DAY")
+    section("section-projects.svg", "01", "My projects", "APPS · AI TOOLS · SKILLS")
+    section("section-toolbox.svg", "02", "Toolbox", "WHAT I BUILD WITH")
+    section("section-activity.svg", "03", "Activity", "UPDATES EVERY DAY")
     button("btn-portfolio.svg", "Portfolio", "kartiklangwan.runs-on.dev", ORANGE, ic_globe)
     button("btn-instagram.svg", "Instagram", "@k4rtik.nvm", ORANGE, ic_insta)
     button("btn-email.svg", "Email", "kartiklangwan@gmail.com", ORANGE, ic_mail)
-    button("btn-sweeplark-download.svg", "Download Sweeplark", "Windows 10 / 11 · ~4 MB", TEAL2, ic_down, W=300, bg="#07100f")
-    button("btn-sweeplark-code.svg", "View the code", "github.com/KartikLangwan/Sweeplark", TEAL2, ic_code, W=330, bg="#07100f")
-    button("btn-k4-download.svg", "Get K4 Audio", "free · no ads · no account", ORANGE, ic_down, W=300, bg="#100906")
+    for slug, label, sub, accent, icon, bg in (
+        ("thriftelier-get", "Install the skill", "one line in your agent", ORANGE, ic_down, "#100906"),
+        ("thriftelier-code", "View the code", "KartikLangwan/Thriftelier", ORANGE, ic_code, "#100906"),
+        ("snugbolt-get", "Download Snugbolt", "Windows 10 / 11", "#7ea2ff", ic_down, "#080c18"),
+        ("snugbolt-code", "View the code", "KartikLangwan/Snugbolt", "#7ea2ff", ic_code, "#080c18"),
+        ("sweeplark-get", "Download Sweeplark", "Windows 10 / 11", TEAL2, ic_down, "#07100f"),
+        ("sweeplark-code", "View the code", "KartikLangwan/Sweeplark", TEAL2, ic_code, "#07100f"),
+        ("k4-get", "Get K4 Audio", "Android + Windows, free", ORANGE, ic_down, "#100906"),
+        ("k4-code", "View the code", "KartikLangwan/K4Audio", ORANGE, ic_code, "#100906"),
+    ):
+        button(f"btn-{slug}.svg", label, sub, accent, icon, W=300, bg=bg)
 
 
 if __name__ == "__main__":
-    write("banner.svg", hero())
-    write("sweeplark.svg", sweeplark())
-    cards()
     write("stack.svg", stack())
     write("now.svg", now())
     extras()
